@@ -18,7 +18,10 @@ function App() {
   const [error, setError] = useState("");
 
   const totalPages = Math.ceil(totalProducts / PAGE_SIZE);
-  const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1);
+  const pageNumbers = Array.from(
+    { length: totalPages },
+    (_, index) => index + 1,
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -116,7 +119,9 @@ function App() {
       <nav className="navbar" aria-label="Main navigation">
         <div className="nav-container">
           <a href="#home" className="logo" aria-label="ElectroMart home">
-            <span className="logo-icon" aria-hidden="true">E</span>
+            <span className="logo-icon" aria-hidden="true">
+              E
+            </span>
             Electro<span>Mart</span>
           </a>
 
@@ -139,8 +144,8 @@ function App() {
             <span>favorite device.</span>
           </h1>
           <p>
-            Shop thoughtfully selected electronics, everyday essentials, and
-            the latest technology.
+            Shop thoughtfully selected electronics, everyday essentials, and the
+            latest technology.
           </p>
           <a href="#products" className="hero-btn">
             Explore products <span aria-hidden="true">→</span>
@@ -151,7 +156,11 @@ function App() {
           <div className="hero-orbit orbit-two"></div>
           <div className="hero-device">
             <span>EM</span>
-            <strong>TECH<br />FOR EVERY DAY</strong>
+            <strong>
+              TECH
+              <br />
+              FOR EVERY DAY
+            </strong>
           </div>
           <span className="hero-spark spark-one">✳</span>
           <span className="hero-spark spark-two">✦</span>
@@ -167,7 +176,9 @@ function App() {
           </div>
           <div className="product-count" aria-live="polite">
             <strong>{totalProducts}</strong>
-            <span>{totalProducts === 1 ? "Product" : "Products"} available</span>
+            <span>
+              {totalProducts === 1 ? "Product" : "Products"} available
+            </span>
           </div>
         </div>
 
@@ -175,14 +186,21 @@ function App() {
           <div className="error-message" role="alert">
             <strong>We couldn&apos;t load the products.</strong>
             <span>{error}</span>
-            <button type="button" onClick={() => setRetryCount((current) => current + 1)}>
+            <button
+              type="button"
+              onClick={() => setRetryCount((current) => current + 1)}
+            >
               Try again
             </button>
           </div>
         )}
 
         {loading ? (
-          <div className="product-grid" aria-label="Loading products" aria-busy="true">
+          <div
+            className="product-grid"
+            aria-label="Loading products"
+            aria-busy="true"
+          >
             {Array.from({ length: PAGE_SIZE }, (_, index) => (
               <ProductSkeleton key={index} />
             ))}
@@ -211,7 +229,8 @@ function App() {
               <nav className="pagination-wrapper" aria-label="Product pages">
                 <p className="pagination-info">
                   Showing {products.length ? (page - 1) * PAGE_SIZE + 1 : 0}–
-                  {(page - 1) * PAGE_SIZE + products.length} of {totalProducts} products
+                  {(page - 1) * PAGE_SIZE + products.length} of {totalProducts}{" "}
+                  products
                 </p>
                 <div className="pagination">
                   <button
@@ -227,7 +246,9 @@ function App() {
                   {pageNumbers.map((number) => (
                     <button
                       key={number}
-                      className={page === number ? "page-number active" : "page-number"}
+                      className={
+                        page === number ? "page-number active" : "page-number"
+                      }
                       type="button"
                       onClick={() => changePage(number)}
                       disabled={loading}
@@ -256,7 +277,9 @@ function App() {
 
       <footer className="footer">
         <a href="#home" className="logo" aria-label="ElectroMart home">
-          <span className="logo-icon" aria-hidden="true">E</span>
+          <span className="logo-icon" aria-hidden="true">
+            E
+          </span>
           Electro<span>Mart</span>
         </a>
         <p>© 2026 ElectroMart. All rights reserved.</p>
@@ -280,7 +303,7 @@ function ProductSkeleton() {
 
 function ProductCard({ product, index }) {
   const [imageError, setImageError] = useState(false);
-  const stock = Number(product.stockAvailable) || 0;
+  const stock = Number(product.stockAvaliable ?? product.stockAvailable) || 0;
   const price = Number(product.price);
   const imageIsInvalid = INVALID_IMAGE_IDS.some((id) =>
     product.imgurl?.includes(id),
@@ -289,7 +312,9 @@ function ProductCard({ product, index }) {
   return (
     <article className="product-card">
       <div className="product-image">
-        <span className="product-number">#{String(index + 1).padStart(2, "0")}</span>
+        <span className="product-number">
+          #{String(index + 1).padStart(2, "0")}
+        </span>
         {!imageError && product.imgurl && !imageIsInvalid ? (
           <img
             src={getProductImageUrl(product.imgurl)}
@@ -305,14 +330,18 @@ function ProductCard({ product, index }) {
       <div className="product-details">
         <h3>{product.name || "Unnamed product"}</h3>
         <div className="price">
-          {Number.isFinite(price) ? `Rs. ${price.toLocaleString("en-PK")}` : "Price unavailable"}
+          {Number.isFinite(price)
+            ? `Rs. ${price.toLocaleString("en-PK")}`
+            : "Price unavailable"}
         </div>
         <div className="product-bottom">
           <span className={stock > 0 ? "stock available" : "stock unavailable"}>
             <span className="stock-dot"></span>
             {stock > 0 ? `${stock} in stock` : "Out of stock"}
           </span>
-          <span className="product-arrow" aria-hidden="true">↗</span>
+          <span className="product-arrow" aria-hidden="true">
+            ↗
+          </span>
         </div>
       </div>
     </article>
@@ -339,7 +368,11 @@ function ProductArtwork({ name }) {
     .toUpperCase();
 
   return (
-    <div className="product-artwork" role="img" aria-label={`${name} product artwork`}>
+    <div
+      className="product-artwork"
+      role="img"
+      aria-label={`${name} product artwork`}
+    >
       <div className="artwork-ring"></div>
       <div className="artwork-phone">
         <div className="artwork-screen">
