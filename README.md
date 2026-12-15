@@ -2,7 +2,7 @@
 
 ElectroMart is a responsive React storefront designed for browsing electronics and tech products. It connects to a backend REST API to dynamically fetch, paginate, and display product catalogs with graceful loading states, error recovery, and custom image fallbacks.
 
-## (Live Demo)[https://rendering-product-frontend.vercel.app/#products]
+## [Live Demo](https://rendering-product-frontend.vercel.app/#products)
 
 ## Features
 
